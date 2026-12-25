@@ -44,3 +44,36 @@ addEventListener("keydown", e => {
   if (!playing || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
   e.preventDefault(); answer(e.key === "ArrowDown");
 });
+
+// Your own deck: every word you add lands on the table. Nothing is saved or sent.
+const table = $("table");
+const spots = [[0, 3, -6], [34, 0, 3], [68, 4, 7], [15, 50, 5], [51, 51, -4]];
+let dealt = 0;
+function place(card) {
+  const [x, y, turn] = spots[dealt++ % spots.length];
+  card.style.left = x + "%"; card.style.top = y + "%"; card.style.setProperty("--r", turn + "deg");
+}
+[...table.children].forEach(place);
+$("add").onsubmit = e => {
+  e.preventDefault();
+  const field = $("own"), text = field.value.trim() || (field.placeholder === "One more" ? "" : field.placeholder);
+  if (!text) return;
+  const card = document.createElement("li");
+  card.textContent = text; card.className = "new";
+  place(card); table.append(card);
+  if (table.children.length > 10) table.firstElementChild.remove();
+  field.value = ""; field.placeholder = "One more";
+};
+
+// Team scores
+const teams = [...document.querySelectorAll("#bars button")];
+const points = team => Number(team.firstElementChild.textContent);
+function drawBars() {
+  const most = Math.max(...teams.map(points));
+  for (const team of teams) {
+    team.style.height = 40 + 60 * points(team) / most + "%";
+    team.classList.toggle("top", points(team) === most);
+  }
+}
+teams.forEach(team => team.onclick = () => { team.firstElementChild.textContent = points(team) + 1; drawBars(); });
+drawBars();

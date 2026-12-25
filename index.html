@@ -49,13 +49,18 @@
 <li data-l="F"><h3>food</h3><p>Spaghetti, Pancakes, Pizza</p></li>
 </ul>
 </section>
-<section class="show">
-<div><h2>make your own decks</h2><p class="lead">Family names, inside jokes, that thing your uncle always says. Add your own words and play with them.</p></div>
-<img src="/assets/deck.webp" width="560" height="1218" alt="Charades app showing a custom deck called Family Jokes" loading="lazy">
+<section class="make">
+<div>
+<h2>make your own decks</h2>
+<p class="lead">Family names, inside jokes, that thing your uncle always says. Go on, add one.</p>
+<form id="add"><input id="own" maxlength="24" autocomplete="off" placeholder="Grandma's soup" aria-label="Your word"><button>add</button></form>
+</div>
+<ul class="table" id="table"><li>Mom's driving</li><li>The lost suitcase</li><li>Karaoke night</li><li>Uncle's dancing</li><li>The burnt turkey</li></ul>
 </section>
-<section class="show flip">
-<div><h2>play in teams</h2><p class="lead">Name your teams, choose how many rounds, and watch the score climb after every turn. Or skip the teams and just play.</p></div>
-<img src="/assets/teams.webp" width="560" height="1218" alt="Charades app showing the score of three teams after round 2 of 3" loading="lazy">
+<section class="teams">
+<h2>play in teams</h2>
+<p class="lead">Name your teams, pick how many rounds and watch the score climb. Tap a team to give it a point.</p>
+<div class="bars" id="bars"><button type="button"><b>7</b><span>Parents</span></button><button type="button"><b>9</b><span>Cousins</span></button><button type="button"><b>4</b><span>Uncles</span></button></div>
 </section>
 <section class="end">
 <h2>your turn.</h2>
